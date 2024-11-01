@@ -1,8 +1,8 @@
-## Guarded Allocator
+## Overview
 
 Rose uses guardedallocator in order allocate and de-allocate memory instead of the standard malloc/calloc/free functions in order to have better detection for memory leaks and out of bounds memory access. There are two main allocators within this module, the lockfree and the guarded. Both support memory leak detection but guarded allows for more information regarding the matter and also provides out of bound check support. By default guardedalloc is used for all tests and lockfree is used for release configuration.
 
-### Extra features
+### Features
 
 The guardedalloc implementation allows for naming the memory blocks on creation and also alter them later on. These features cost us on runtime speed and space complexity, therefore these features are to be disabled during Release configurations.
 
@@ -40,7 +40,7 @@ For memory leak to work you have to initialize the feature whilst no memory bloc
 void MEM_init_memleak_detection(void)
 ```
 
-### C++
+### Using with C++
 
 In order to allocate `class`-es or `struct`-s with guardedalloc you can use the handy define `MEM_CXX_CLASS_ALLOC_FUNCS` inside the class or struct and specifying the name that all objects allocated should be assigned to on allocation.
 
