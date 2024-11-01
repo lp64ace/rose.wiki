@@ -9,8 +9,10 @@ Ideally there will only be a single tWindowManager per session. This class is us
 
 #include "tiny_window.hh"
 
+using namespace rose::tiny_window;
+
 int main(void) {
-	rose::tiny_window::tWindowManager *wm = MEM_new<rose::tiny_window::tWindowManager>("application-name");
+	tWindowManager *wm = MEM_new<tWindowManager>("application-name");
 	
 	while(true) {
 		if(wm->HasEventsWaiting()) {
@@ -19,7 +21,7 @@ int main(void) {
 		// Do stuff here ...
 	}
 	
-	MEM_delete<rose::tiny_window::tWindowManager>(wm);
+	MEM_delete<tWindowManager>(wm);
 	return 0;
 }
 ```
@@ -31,14 +33,16 @@ This will not do much though since we have no windows. In order to create a wind
 
 #include "tiny_window.hh"
 
+using namespace rose::tiny_window;
+
 int main(void) {
-	rose::tiny_window::tWindowManager *wm = MEM_new<rose::tiny_window::tWindowManager>("application-name");
+	tWindowManager *wm = MEM_new<tWindowManager>("application-name");
 	
-	rose::tiny_window::WindowSetting settings;
+	WindowSetting settings;
 	settings.name = "window-title";
 	settings.width = 1920;
 	settings.height = 1080;
-	rose::tiny_window::tWindow *win = wm->AddWindow(settings);
+	tWindow *win = wm->AddWindow(settings);
 	
 	// Activate the window's (OpneGL/GLEW) graphics context.
 	win->MakeContextCurrent();
@@ -51,7 +55,7 @@ int main(void) {
 		win->SwapBuffers();
 	}
 	
-	MEM_delete<rose::tiny_window::tWindowManager>(wm);
+	MEM_delete<tWindowManager>(wm);
 	return 0;
 }
 ```
