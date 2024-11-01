@@ -1,4 +1,4 @@
-## TinyWindow
+## Overview
 
 The module that interacts directly with the Operating System, built to support native Win32 and X11 for windows and linux. It consists of two main classes defined in `tiny_window.hh` the tWindowManager and the tWindow, the prefix "**t**" stands for "**tiny**".
 
