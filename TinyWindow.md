@@ -58,7 +58,7 @@ int main(void) {
 
 ## Events
 
-After creating a window manager you can retrieve window events by using the callbacks.
+After creating a window manager you can handle window events by overriding the respective callbacks.
 
 These are the callback types.
 ```cpp
